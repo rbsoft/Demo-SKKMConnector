@@ -27,8 +27,8 @@ public class CheckSampleMarkedPiece : Sample
         var row = connector.AddPosition(
             "Пачка сигарет",
             1m,
-            150m,
-            150m,
+            1770m, // цена = МРЦ 1770 ₽ из кода маркировки (тег 8005)
+            1770m,
             TaxRate.Vat0, // ставка НДС 0%
             SignCalculationObject.MarkedWithCode, // товар с маркировкой с кодом (33)
             SignMethodCalculation.FullPayment, // полный расчёт
@@ -38,7 +38,7 @@ public class CheckSampleMarkedPiece : Sample
         row.GTIN = "04629308877044"; // GTIN
         row.StampType = "05"; // тип маркировки
 
-        connector.Cash = 150m; // сумма наличными
+        connector.Cash = 1770m; // сумма наличными
 
         if (await connector.PrintCheck())
         {

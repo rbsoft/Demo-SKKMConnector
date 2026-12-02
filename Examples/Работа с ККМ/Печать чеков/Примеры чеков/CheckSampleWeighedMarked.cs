@@ -29,8 +29,8 @@ public class CheckSampleWeighedMarked : Sample
         var row = connector.AddPosition(
             "Сыр",
             0.353m, // количество — 0,353 кг (тег 1023)
-            200m,
-            70.6m,
+            900m, // цена за кг = МРЦ 900 ₽ из кода маркировки (тег 8005)
+            317.7m,
             TaxRate.Vat0, // ставка НДС 0%
             SignCalculationObject.MarkedWithCode, // товар с маркировкой с кодом (33)
             SignMethodCalculation.FullPayment, // полный расчёт
@@ -38,7 +38,7 @@ public class CheckSampleWeighedMarked : Sample
         // Код марки в формате Base64
         row.Cis_Base64 = "MDEwNDYxMDEzNjI4MDU3MTIxJTc5OERNJR04MDA1MDkwMDAwHTkzZEdWeg==";
 
-        connector.Cash = 70.6m; // сумма наличными
+        connector.Cash = 317.7m; // сумма наличными
 
         if (await connector.PrintCheck())
         {

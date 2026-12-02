@@ -31,7 +31,6 @@ public class CheckSample40 : Sample
             SignMethodCalculation.FullPayment,
             MeasureOfQuantity.Piece);
 
-        // Значения и типы — как в демо 1С (QR передан строкой Base64)
         connector.AddBarcode(BarcodeType.QR, "aHR0cHM6Ly9zaG9wLnJ1L2NoZWNr", PrintAlignment.Center);
         connector.AddBarcode(BarcodeType.EAN13, "4601234567890", PrintAlignment.Center);
         connector.AddBarcode(BarcodeType.EAN8, "46012346", PrintAlignment.Center);

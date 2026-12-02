@@ -285,9 +285,9 @@ public class checkSampleUltimate : Sample
         line31.IndustryAttributeDocumentNumber = "1944";
         line31.IndustryAttributeAttributeValue = "UUID=8f3a9d1c-7e2b-4a5f-9c8d-1e2f3a4b5c6d&Time=1746530733410";
 
-        // Предмет расчёта — маркированный товар с КИ, продажа по весу
-        var line32 = connector.AddPosition("Сыр", 0.5m, 300, 150.0m, TaxRate.Vat10, SignCalculationObject.MarkedWithCode, SignMethodCalculation.FullPayment, MeasureOfQuantity.Kilogram); // НДС 10% · ТМ · полный расчёт · кг
-        line32.TaxSum = 13.64m; // сумма НДС по строке
+        // Предмет расчёта — маркированный товар с КИ, продажа по весу; цена = МРЦ 1800 ₽ из кода (тег 8005)
+        var line32 = connector.AddPosition("Сыр", 0.5m, 1800, 900.0m, TaxRate.Vat10, SignCalculationObject.MarkedWithCode, SignMethodCalculation.FullPayment, MeasureOfQuantity.Kilogram); // НДС 10% · ТМ · полный расчёт · кг
+        line32.TaxSum = 81.82m; // сумма НДС по строке
         line32.SignSubjectCalculationAgent = AgentType.Agent; // признак агента по строке
         // Код марки в формате Base64
         line32.Cis_Base64 = "MDEwNDYxMDEzNjI4MDU3MTIxJTAwOGlWax04MDA1MTgwMDAwHTkzZEdWeg==";
@@ -304,7 +304,7 @@ public class checkSampleUltimate : Sample
         connector.AddSeparatorLine(LineStyle.Dotted); // линия-разделитель
 
         // Несколько видов оплаты (суммы должны сходиться с итогом чека):
-        connector.Cash = 190; // оплата наличными
+        connector.Cash = 940; // оплата наличными
         connector.ElectronicPayment = 70; // оплата безналичными (карта, СБП и т.д.)
         connector.AdvancePayment = 70; // зачёт выданного аванса
         connector.Credit = 70; // постоплата (в кредит)

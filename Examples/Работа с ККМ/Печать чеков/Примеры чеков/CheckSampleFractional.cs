@@ -32,8 +32,8 @@ public class CheckSampleFractional : Sample
         var row = connector.AddPosition(
             "Пачка сигарет",
             1m, // количество предмета расчёта — одна маркированная упаковка
-            80m,
-            80m,
+            900m, // цена = МРЦ 900 ₽ из кода маркировки (тег 8005)
+            900m,
             TaxRate.Vat20, // ставка НДС 20%
             SignCalculationObject.MarkedWithCode, // признак предмета — товар с маркировкой с кодом (33)
             SignMethodCalculation.FullPayment, // полный расчёт
@@ -44,7 +44,7 @@ public class CheckSampleFractional : Sample
         // Код марки в формате Base64
         row.Cis_Base64 = "MDEwNDYyOTMwODg3NzA0NDIxRHprY1l0Mh04MDA1MDkwMDAwHTkzZEdWeg==";
 
-        connector.Cash = 80m; // сумма наличными
+        connector.Cash = 900m; // сумма наличными
 
         if (await connector.PrintCheck())
         {
